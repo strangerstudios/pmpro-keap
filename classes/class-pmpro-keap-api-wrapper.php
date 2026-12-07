@@ -132,6 +132,7 @@ class PMPro_Keap_Api_Wrapper {
 			update_option( 'pmpro_keap_refresh_token', sanitize_text_field( $response['refresh_token'] ) );
 		} elseif ( ! isset( $response['error'] ) || 'http_request_failed' !== $response['error'] ) {
 			// Seems we lost authorization, clear the token. Don't clear it if we just couldn't connect to Keap.
+			$this->token = '';
 			update_option( 'pmpro_keap_access_token', '' );
 		}
 
