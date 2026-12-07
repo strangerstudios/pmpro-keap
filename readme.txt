@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: paid memberships pro, keap, crm
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 
 Subscribe and tag your Paid Memberships Pro members in Keap.
 
@@ -30,6 +30,12 @@ This plugin integrates Paid Memberships Pro with Keap (formerly Infusionsoft) CR
 View full documentation at: https://www.paidmembershipspro.com/add-ons/keap-integration/
 
 == Changelog ==
+= 1.0.7 - 2026-12-07 =
+* ENHANCEMENT: The settings page no longer requests tags from Keap when it is not connected. #17 (@dparker1005)
+* BUG FIX: Fixed an issue where changing a user's email address created a new Keap contact instead of updating their existing one. #14 (@dparker1005)
+* BUG FIX: Fixed PHP warnings and invalid API requests when Keap fails to create a contact. #15 (@dparker1005)
+* BUG FIX: Keap authorization errors now show in the settings page message area instead of before the page markup. #16 (@dparker1005)
+
 = 1.0.6 - 2026-11-19 =
 * BUG FIX: Fixed an issue where the Keap authorization could fail state verification if another plugin filtered generated passwords. #13 (@dparker1005)
 
