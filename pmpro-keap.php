@@ -56,6 +56,10 @@ function pmpro_keap_update_keap_contact( $user_id, $old_email = '' ) {
 	// If the user's email changed, look for their contact under the old email first so that we update it instead of creating a new one.
 	if ( ! empty( $old_email ) && $old_email !== $user->user_email ) {
 		$response = $keap->pmpro_keap_get_contact_by_email( $old_email );
+		// Bail if the lookup failed so that we don't create a duplicate contact.
+		if ( ! isset( $response['count'] ) ) {
+			return;
+		}
 		if ( empty( $response['count'] ) ) {
 			$response = null;
 		}
